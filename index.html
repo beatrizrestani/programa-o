@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitos e Verdades: Fisioterapia</title>
+    
+    <style>
+        /* Reset e Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #1a3a5f;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Layout Responsivo com Flexbox */
+        .container-cards {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Estrutura do Flashcard e Efeito Flip */
+        .flashcard {
+            background-color: transparent;
+            width: 320px;
+            height: 420px;
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 15px;
+        }
+
+        .flashcard:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-front {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-front h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .pergunta {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .card-back {
+            color: #ffffff;
+            transform: rotateY(180deg);
+        }
+
+        .card-back.mito {
+            background-color: #ef4444;
+        }
+
+        .card-back h2 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .card-back p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .card-back a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+
+        .card-back a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 40px 0 10px 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fisioterapia: Mitos e Verdades</h1>
+        <p>Passe o mouse ou toque no card para descobrir a realidade!</p>
+    </header>
+
+    <main class="container-cards">
+        
+        <article class="flashcard">
+            <div class="card-inner">
+                <section class="card-front">
+                    <h2>Mito ou Verdade?</h2>
+                    <figure>
+                        <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=400" alt="Profissional aplicando técnicas de terapia manual nas costas de um paciente deitado">
+                    </figure>
+                    <p class="pergunta">O curso de Fisioterapia ensina basicamente a fazer massagem?</p>
+                </section>
+                <section class="card-back mito">
+                    <h2>Mito!</h2>
+                    <p>A massoterapia é apenas uma ferramenta terapêutica básica. A faculdade foca profundamente em Anatomia, Fisiologia, Cinesioterapia e reabilitação cardiovascular e neurológica.</p>
+                    <a href="https://www.coffito.gov.br" target="_blank" rel="noopener">Veja as especialidades no COFFITO</a>
+                </section>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>Guia de Profissões — Desenvolvido com HTML Semântico e CSS Flexbox.</p>
+    </footer>
+
+</body>
+</html>
